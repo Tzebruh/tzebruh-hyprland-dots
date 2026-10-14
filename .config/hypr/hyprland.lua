@@ -148,6 +148,8 @@ hl.bind(
 -- ..: Basic
 hl.bind(mainMod .. " + " .. "C", hl.dsp.window.close())
 
+hl.bind(mainMod .. " + " .. "delete", hl.dsp.window.kill())
+
 hl.bind(mainMod .. " + " .. "F", hl.dsp.window.fullscreen())
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F", hl.dsp.window.fullscreen({ mode = "maximized" }))
