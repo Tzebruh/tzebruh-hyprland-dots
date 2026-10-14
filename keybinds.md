@@ -9,6 +9,7 @@
 ## Window Management
 ### Basic
 - SUPER+C: Close window
+- SUPER+Del: Kill process
 - SUPER+F: Fullscreen window
 - SUPER+SHIFT+F: Maximize window (border color will become magenta to indicate)
 - SUPER+V: Toggle floating
