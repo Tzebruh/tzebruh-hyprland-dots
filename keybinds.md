@@ -15,6 +15,7 @@
 - SUPER+V: Toggle floating
 - SUPER+P: Toggle pseudotile
 - SUPER+T: Toggle pin (always on top)
+- SUPER+F2: Toggle force opaque
 ### Window Movement
 - SUPER+Arrows: Change focused window
 - ALT+Tab: Cycle focused window

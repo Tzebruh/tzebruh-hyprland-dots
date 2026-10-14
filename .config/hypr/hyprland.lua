@@ -160,6 +160,29 @@ hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo())
 
 hl.bind(mainMod .. " + " .. "T", hl.dsp.window.pin())
 
+hl.bind(mainMod .. " + " .. "F2", function()
+	local window = hl.get_active_window()
+	local isOpaque = false
+
+	if window and window.tags then
+		for _, tag in ipairs(window.tags) do
+			if tag == "opaque" then
+				isOpaque = true
+				break
+			end
+		end
+	end
+	-- Why do you think I hate lua? ^^^^^
+
+	if isOpaque then
+		hl.dispatch(hl.dsp.window.tag({ tag = "-opaque" }))
+		hl.dispatch(hl.dsp.exec_cmd('dunstify -r 2597 -t 2000 "Force opaque disabled"'))
+	else
+		hl.dispatch(hl.dsp.window.tag({ tag = "opaque" }))
+		hl.dispatch(hl.dsp.exec_cmd('dunstify -r 2597 -t 2000 "Force opaque enabled"'))
+	end
+end)
+
 -- ..: Window Movement
 hl.bind(mainMod .. " + " .. "left", hl.dsp.focus({ direction = "left" }))
 
@@ -395,6 +418,17 @@ hl.window_rule({
 	opaque = true,
 })
 
+hl.window_rule({ match = { content = "photo" }, opaque = true })
+hl.window_rule({ match = { content = "video" }, opaque = true })
+hl.window_rule({ match = { content = "game" }, opaque = true })
+
+hl.window_rule({
+	match = {
+		tag = "opaque",
+	},
+	opaque = true,
+})
+
 hl.window_rule({
 	match = {
 		fullscreen = true,
@@ -409,10 +443,6 @@ hl.window_rule({
 	},
 	border_color = "rgb(FF0000)",
 })
-
-hl.window_rule({ match = { content = "photo" }, opaque = true })
-hl.window_rule({ match = { content = "video" }, opaque = true })
-hl.window_rule({ match = { content = "game" }, opaque = true })
 
 -- Rules: Layer Rules
 hl.layer_rule({
