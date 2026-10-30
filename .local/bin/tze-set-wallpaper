@@ -1,0 +1,22 @@
+#!/bin/bash
+
+if [[ "$(pwd)" != "$(realpath ~/.tze)" ]]; then
+	echo "Error: must be run from within ~/.tze/"
+	exit 1
+fi
+
+if [[ -z "$1" ]]; then
+	echo "Error: must supply an image file"
+	exit 1
+fi
+
+catch_error() {
+	echo "A mysterious error occurred..."
+	exit 1
+}
+
+trap catch_error ERR
+
+ln -sf "$1" wallpaper
+killall hyprpaper
+hyprpaper >/dev/null &
