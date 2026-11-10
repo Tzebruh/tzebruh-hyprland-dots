@@ -1,6 +1,9 @@
 -- TZEBRUH-HYPRLAND
 -- An alright Hyprland config
 
+-- Custom Config
+pcall(require, "custom.tze")
+
 -- Monitors
 hl.monitor({
 	output = "",
